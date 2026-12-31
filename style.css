@@ -207,5 +207,79 @@ label:has(input[type="checkbox"]) {
   color: #ffffff !important;
   cursor: pointer;
 }
+/* FULL-SCREEN LANDSCAPE LAYOUT */
+
+html, body {
+  width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
+
+body {
+  max-width: none !important;
+}
+
+header, main, footer {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+main {
+  padding: 24px 3% !important;
+}
+
+/* Wide sections */
+section, .card, .panel, .my-videos {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Side-by-side editor and downloader */
+.editor,
+.downloader {
+  min-width: 0;
+}
+
+/* Use screen width efficiently */
+video {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 75vh !important;
+  object-fit: contain;
+}
+
+/* Landscape-friendly spacing */
+@media (min-width: 900px) {
+  main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  main > section {
+    min-width: 0;
+  }
+
+  main > section:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 899px) {
+  main {
+    display: block;
+  }
+
+  main > section {
+    margin-bottom: 20px !important;
+  }
+}
+
 
 
