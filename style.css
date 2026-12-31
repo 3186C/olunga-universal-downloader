@@ -280,6 +280,54 @@ video {
     margin-bottom: 20px !important;
   }
 }
+/* OLUNGA EDITOR - USE THE WHOLE SCREEN */
+
+html, body {
+  width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #061329 !important;
+}
+
+main {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+main > section,
+section,
+.card,
+.panel,
+.editor,
+.downloader,
+.my-videos {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+header, footer {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+video {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 75vh !important;
+}
+
+/* Keep content readable on smaller screens */
+@media (max-width: 600px) {
+  main {
+    padding: 12px !important;
+  }
+}
+
 
 
 
