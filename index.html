@@ -11,36 +11,97 @@
 
 <header class="header">
   <h2>🎬 OLUNGA</h2>
-  <span>UNIVERSAL VIDEO DOWNLOADER</span>
+  <span>UNIVERSAL VIDEO DOWNLOADER & EDITOR</span>
 </header>
 
 <main class="container">
 
   <section class="hero">
     <div class="icon">▶</div>
-    <h1>Download & Edit Videos</h1>
-    <p>One platform for your favourite videos.</p>
+    <h1>Download. Edit. Create.</h1>
+    <p>Your personal video downloading and editing studio.</p>
     <p class="sub">Facebook · TikTok · Instagram · YouTube</p>
   </section>
 
-  <section class="download-box">
-    <h2>Paste Video Link</h2>
+  <!-- VIDEO DOWNLOADER -->
 
-    <input
-      type="url"
-      id="videoLink"
-      placeholder="Paste your video URL here..."
-    >
+  <section class="download-box">
+    <h2>🌐 Video Downloader</h2>
+    <p>Paste your video link below.</p>
+
+    <input type="url" id="videoLink"
+      placeholder="Paste Facebook, TikTok, Instagram or YouTube link">
 
     <button id="checkBtn">Check Video</button>
 
-    <p id="message" aria-live="polite">
-      Supported links will be identified here.
-    </p>
+    <div id="message" aria-live="polite"></div>
+
+    <div id="downloadOptions" hidden>
+      <h3>Available video</h3>
+      <div id="downloadDetails"></div>
+      <button id="downloadBtn">⬇ Download Video</button>
+      <p id="downloadMessage" aria-live="polite"></p>
+    </div>
   </section>
+
+  <!-- VIDEO EDITOR -->
+
+  <section class="editor">
+    <h2>🎞️ OLUNGA VIDEO EDITING STUDIO</h2>
+
+    <p>Upload a video you own or have permission to edit.</p>
+
+    <input type="file" id="videoFile" accept="video/*">
+
+    <video id="preview" controls hidden></video>
+
+    <div id="editTools" hidden>
+
+      <!-- BLUR TOOLS -->
+
+      <div class="tool-panel">
+        <h3>👤 Face & Object Blur</h3>
+        <p>Pause your video and drag over a face or object to blur it.</p>
+
+        <button id="blurModeBtn">Select Blur Area</button>
+        <button id="clearBlurBtn">Clear Blur Area</button>
+
+        <p id="blurMessage" aria-live="polite"></p>
+      </div>
+
+      <!-- VOICE RECORDING -->
+
+      <div class="tool-panel">
+        <h3>🎤 Voice Recording Studio</h3>
+        <p>Record your voice and add narration to your video.</p>
+
+        <button id="recordVoiceBtn">🔴 Start Recording</button>
+        <button id="stopVoiceBtn" disabled>Stop Recording</button>
+
+        <audio id="voicePreview" controls hidden></audio>
+
+        <p id="voiceMessage" aria-live="polite"></p>
+      </div>
+
+      <!-- EXPORT -->
+
+      <div class="tool-panel">
+        <h3>📥 Export Your Video</h3>
+        <p>Preview your edits before exporting.</p>
+
+        <button id="exportBtn">Export Edited Video</button>
+
+        <p id="editMessage" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
 
   <section class="platforms">
     <h2>Supported Platforms</h2>
+
     <div class="platform-grid">
       <div>📘<p>Facebook</p></div>
       <div>🎵<p>TikTok</p></div>
@@ -49,30 +110,13 @@
     </div>
   </section>
 
-  <section class="editor">
-    <h2>Video Editing Studio</h2>
-    <p>Import a video you own or have permission to edit.</p>
-
-    <input type="file" id="videoFile" accept="video/*">
-
-    <video id="preview" controls hidden></video>
-
-    <div id="editTools" hidden>
-      <h3>Watermark editing</h3>
-      <p>Crop or blur a watermark on authorized videos.</p>
-      <button id="exportBtn">Export Edited Video</button>
-      <p id="editMessage" aria-live="polite"></p>
-    </div>
-  </section>
-
 </main>
 
 <footer>
   <p>© 2026 OLUNGA UNIVERSAL VIDEO DOWNLOADER</p>
-  <p>Clean video exports · Simple · Fast</p>
+  <p>Download · Edit · Create</p>
 </footer>
 
 <script src="script.js"></script>
 </body>
 </html>
-
