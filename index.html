@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OLUNGA Universal Video Downloader</title>
+  <meta name="theme-color" content="#071326">
+  <title>OLUNGA Universal Video Downloader & Editor</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,17 +21,17 @@
     <div class="icon">▶</div>
     <h1>Download. Edit. Create.</h1>
     <p>Your personal video downloading and editing studio.</p>
-    <p class="sub">Facebook · TikTok · Instagram · YouTube</p>
+    <p class="sub">Your videos. Your creativity. Your studio.</p>
   </section>
 
   <!-- VIDEO DOWNLOADER -->
 
   <section class="download-box">
     <h2>🌐 Video Downloader</h2>
-    <p>Paste your video link below.</p>
+    <p>Paste a direct video file link that you own or have permission to download.</p>
 
     <input type="url" id="videoLink"
-      placeholder="Paste Facebook, TikTok, Instagram or YouTube link">
+      placeholder="Paste a direct video file URL">
 
     <button id="checkBtn">Check Video</button>
 
@@ -44,9 +45,35 @@
     </div>
   </section>
 
+  <!-- MY VIDEOS -->
+
+  <section class="download-box my-videos">
+    <h2>📁 My Videos</h2>
+    <p>Select a video stored on your Chromebook. Your video stays on your device.</p>
+
+    <label for="myVideoFile">Choose your video</label>
+    <input type="file" id="myVideoFile" accept="video/*">
+
+    <div id="myVideoDetails" aria-live="polite">
+      No video selected yet.
+    </div>
+
+    <video id="myVideoPreview" controls hidden></video>
+
+    <button id="downloadOriginalBtn" disabled>
+      ⬇ Download Original Video
+    </button>
+
+    <button id="editMyVideoBtn" disabled>
+      🎞️ Open in Editing Studio
+    </button>
+
+    <p id="myVideoMessage" aria-live="polite"></p>
+  </section>
+
   <!-- VIDEO EDITOR -->
 
-  <section class="editor">
+  <section class="editor" id="editingStudio">
     <h2>🎞️ OLUNGA VIDEO EDITING STUDIO</h2>
 
     <p>Upload a video you own or have permission to edit.</p>
@@ -113,7 +140,7 @@
 </main>
 
 <footer>
-  <p>© 2026 OLUNGA UNIVERSAL VIDEO DOWNLOADER</p>
+  <p>© 2027 OLUNGA UNIVERSAL VIDEO DOWNLOADER</p>
   <p>Download · Edit · Create</p>
 </footer>
 
