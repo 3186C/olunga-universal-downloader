@@ -7,56 +7,56 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #081225;
-  color: white;
+  background: #071326;
+  color: #fff;
   min-height: 100vh;
 }
 
 .header {
-  background: #101e38;
+  background: #10213d;
   padding: 22px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #263b5d;
+  border-bottom: 1px solid #29415f;
 }
 
 .header h2 {
   color: #38bdf8;
-  font-size: 25px;
+  font-size: 26px;
 }
 
 .header span {
-  font-size: 12px;
   color: #cbd5e1;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
 .container {
-  width: 90%;
-  max-width: 950px;
-  margin: 45px auto;
+  width: 92%;
+  max-width: 1000px;
+  margin: 35px auto;
 }
 
 .hero {
   text-align: center;
-  padding: 35px 15px;
+  padding: 35px 10px;
 }
 
 .icon {
+  background: #2563eb;
   width: 75px;
   height: 75px;
-  margin: auto auto 20px;
   border-radius: 50%;
-  background: #2563eb;
+  margin: 0 auto 20px;
   display: grid;
   place-items: center;
   font-size: 35px;
 }
 
 .hero h1 {
-  font-size: clamp(28px, 5vw, 43px);
-  margin-bottom: 14px;
+  font-size: clamp(30px, 5vw, 45px);
+  margin-bottom: 15px;
 }
 
 .hero p {
@@ -71,49 +71,118 @@ body {
 .download-box,
 .platforms,
 .editor {
-  background: #14233e;
+  background: #132440;
   padding: 30px;
+  border: 1px solid #29415f;
   border-radius: 16px;
   margin: 25px 0;
-  border: 1px solid #293e61;
 }
 
-.download-box h2,
-.platforms h2,
-.editor h2 {
-  margin-bottom: 20px;
+h2, h3 {
+  margin-bottom: 16px;
+}
+
+p {
+  line-height: 1.6;
 }
 
 input[type="url"] {
+  display: block;
   width: 100%;
   padding: 16px;
-  border-radius: 9px;
+  margin: 18px 0;
+  background: #08152a;
   border: 1px solid #475569;
-  background: #09152b;
   color: white;
+  border-radius: 9px;
   font-size: 15px;
-  margin-bottom: 15px;
+}
+
+input[type="file"] {
+  display: block;
+  margin: 18px 0;
+  max-width: 100%;
+  color: white;
 }
 
 button {
   background: #2563eb;
   color: white;
-  padding: 14px 25px;
   border: none;
+  padding: 14px 22px;
   border-radius: 9px;
-  cursor: pointer;
   font-weight: bold;
-  font-size: 15px;
+  cursor: pointer;
+  margin: 5px 4px 5px 0;
+  transition: 0.2s;
 }
 
 button:hover {
   background: #0284c7;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
 }
 
 #message,
-#editMessage {
+#downloadMessage,
+#editMessage,
+#blurMessage,
+#voiceMessage {
   color: #7dd3fc;
   margin-top: 15px;
+}
+
+#downloadOptions {
+  background: #08152a;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+#downloadDetails {
+  margin: 15px 0;
+  color: #cbd5e1;
+}
+
+.editor {
+  border-color: #2563eb;
+}
+
+.tool-panel {
+  background: #08152a;
+  padding: 22px;
+  margin-top: 20px;
+  border-radius: 12px;
+  border: 1px solid #29415f;
+}
+
+.tool-panel h3 {
+  color: #38bdf8;
+}
+
+.tool-panel p {
+  color: #cbd5e1;
+  margin: 12px 0;
+}
+
+video {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  background: black;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+audio {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
 }
 
 .platform-grid {
@@ -124,48 +193,29 @@ button:hover {
 }
 
 .platform-grid div {
-  background: #09152b;
-  padding: 25px 8px;
+  background: #08152a;
+  padding: 25px 10px;
   border-radius: 12px;
   font-size: 28px;
 }
 
 .platform-grid p {
-  font-size: 13px;
+  font-size: 14px;
   margin-top: 12px;
-}
-
-.editor p {
-  color: #cbd5e1;
-  margin: 12px 0;
-}
-
-input[type="file"] {
-  margin: 15px 0;
-  max-width: 100%;
-}
-
-video {
-  display: block;
-  width: 100%;
-  max-height: 400px;
-  margin: 20px 0;
-  border-radius: 12px;
-  background: black;
 }
 
 footer {
   text-align: center;
   padding: 30px;
-  background: #101e38;
+  background: #10213d;
   color: #94a3b8;
   font-size: 12px;
 }
 
-@media (max-width: 600px) {
+@media(max-width: 650px) {
   .header {
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     text-align: center;
   }
 
@@ -182,5 +232,8 @@ footer {
   .editor {
     padding: 20px;
   }
-}
 
+  button {
+    max-width: 100%;
+  }
+}
