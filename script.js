@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
   const $ = id => document.getElementById(id);
-
+// OLUNGA BACKEND CONNECTION
+const BACKEND_URL = "https://olunga-video-backend.onrender.com";
   const videoLink = $("videoLink");
   const checkBtn = $("checkBtn");
   const message = $("message");
@@ -44,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. SOCIAL MEDIA LINK DETECTION
   // =====================================
 
-  checkBtn.addEventListener("click", () => {
+  checkBtn.addEventListener("click", async () => {
     const value = videoLink.value.trim();
 
     downloadOptions.hidden = true;
@@ -90,7 +91,28 @@ document.addEventListener("DOMContentLoaded", () => {
       platform.name + " video link successfully identified.";
 
     message.textContent = "Video link recognised!";
+// Check connection to OLUNGA backend
+message.textContent = "Video recognised. Connecting to OLUNGA server...";
 
+try {
+  const response = await fetch(`${BACKEND_URL}/health`);
+
+  if (!response.ok) {
+    throw new Error("Backend unavailable");
+  }
+
+  const result = await response.json();
+
+  message.textContent =
+    result.status === "online"
+      ? "Video recognised! OLUNGA server connected."
+      : "Video recognised, but server status is unavailable.";
+
+} catch (error) {
+  message.textContent =
+    "Video recognised, but the server is not responding. Please try again.";
+  console.error("Backend connection:", error);
+}
     downloadBtn.disabled = true;
 
     downloadMessage.textContent =
