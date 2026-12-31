@@ -1,1 +1,78 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OLUNGA Universal Video Downloader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h2>🎬 OLUNGA</h2>
+  <span>UNIVERSAL VIDEO DOWNLOADER</span>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="icon">▶</div>
+    <h1>Download & Edit Videos</h1>
+    <p>One platform for your favourite videos.</p>
+    <p class="sub">Facebook · TikTok · Instagram · YouTube</p>
+  </section>
+
+  <section class="download-box">
+    <h2>Paste Video Link</h2>
+
+    <input
+      type="url"
+      id="videoLink"
+      placeholder="Paste your video URL here..."
+    >
+
+    <button id="checkBtn">Check Video</button>
+
+    <p id="message" aria-live="polite">
+      Supported links will be identified here.
+    </p>
+  </section>
+
+  <section class="platforms">
+    <h2>Supported Platforms</h2>
+    <div class="platform-grid">
+      <div>📘<p>Facebook</p></div>
+      <div>🎵<p>TikTok</p></div>
+      <div>📸<p>Instagram</p></div>
+      <div>▶️<p>YouTube</p></div>
+    </div>
+  </section>
+
+  <section class="editor">
+    <h2>Video Editing Studio</h2>
+    <p>Import a video you own or have permission to edit.</p>
+
+    <input type="file" id="videoFile" accept="video/*">
+
+    <video id="preview" controls hidden></video>
+
+    <div id="editTools" hidden>
+      <h3>Watermark editing</h3>
+      <p>Crop or blur a watermark on authorized videos.</p>
+      <button id="exportBtn">Export Edited Video</button>
+      <p id="editMessage" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 OLUNGA UNIVERSAL VIDEO DOWNLOADER</p>
+  <p>Clean video exports · Simple · Fast</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
