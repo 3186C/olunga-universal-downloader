@@ -27,3 +27,48 @@
     transform: translateX(calc(100vw - 100%));
   }
 }
+
+/* DARK NAVY BACKGROUND */
+html,
+body {
+  background: #061329 !important;
+  color: #ffffff !important;
+}
+
+body {
+  background: linear-gradient(135deg, #020817, #0b1d3a) !important;
+}
+
+header,
+main,
+section,
+footer,
+.card,
+.panel,
+.editor,
+.downloader,
+.my-videos {
+  background-color: #0b1d3a !important;
+  color: #ffffff !important;
+}
+
+input,
+textarea,
+select {
+  background: #102442 !important;
+  color: #ffffff !important;
+  border: 1px solid #2589ff !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #b8c7dc !important;
+}
+
+h1, h2, h3, p, label, span {
+  color: #ffffff;
+}
+
+video {
+  background: #000000 !important;
+}
