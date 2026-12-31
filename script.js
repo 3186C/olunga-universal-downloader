@@ -2,106 +2,122 @@
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  const videoLink = document.getElementById("videoLink");
-  const checkBtn = document.getElementById("checkBtn");
-  const message = document.getElementById("message");
+  const $ = id => document.getElementById(id);
 
-  const videoFile = document.getElementById("videoFile");
-  const preview = document.getElementById("preview");
-  const editTools = document.getElementById("editTools");
-  const exportBtn = document.getElementById("exportBtn");
-  const editMessage = document.getElementById("editMessage");
+  const videoLink = $("videoLink");
+  const checkBtn = $("checkBtn");
+  const message = $("message");
+  const downloadOptions = $("downloadOptions");
+  const downloadDetails = $("downloadDetails");
+  const downloadBtn = $("downloadBtn");
+  const downloadMessage = $("downloadMessage");
+
+  const videoFile = $("videoFile");
+  const preview = $("preview");
+  const editTools = $("editTools");
+  const exportBtn = $("exportBtn");
+  const editMessage = $("editMessage");
+
+  const recordBtn = $("recordVoiceBtn");
+  const stopBtn = $("stopVoiceBtn");
+  const voicePreview = $("voicePreview");
+  const voiceMessage = $("voiceMessage");
+
+  const blurBtn = $("blurModeBtn");
+  const clearBlurBtn = $("clearBlurBtn");
+  const blurMessage = $("blurMessage");
 
   let videoURL = null;
-  let selection = null;
-  let selectionCanvas = null;
-  let selectionContext = null;
-  let startPoint = null;
+  let voiceURL = null;
+  let voiceBlob = null;
+  let mediaRecorder = null;
+  let microphoneStream = null;
+  let audioChunks = [];
+
+  let blurArea = null;
+  let blurMode = false;
+  let selectionStart = null;
+  let overlay = null;
   let exporting = false;
 
-  // ===================================
-  // 1. DETECT VIDEO PLATFORMS
-  // ===================================
+  // =====================================
+  // 1. SOCIAL MEDIA LINK DETECTION
+  // =====================================
 
   checkBtn.addEventListener("click", () => {
     const value = videoLink.value.trim();
 
-    if (!value) {
-      message.textContent = "Please paste a video link first.";
-      return;
-    }
+    downloadOptions.hidden = true;
+    message.textContent = "";
 
     let url;
 
     try {
       url = new URL(value);
     } catch {
-      message.textContent = "That is not a valid video link.";
+      message.textContent = "Please enter a valid video link.";
       return;
     }
 
     if (!["https:", "http:"].includes(url.protocol)) {
-      message.textContent = "Please enter a valid web link.";
+      message.textContent = "Please use a valid web link.";
       return;
     }
 
     const host = url.hostname.toLowerCase().replace(/^www\./, "");
 
-    let platform = "";
+    const platforms = [
+      { name: "Facebook", hosts: ["facebook.com", "fb.watch"] },
+      { name: "TikTok", hosts: ["tiktok.com"] },
+      { name: "Instagram", hosts: ["instagram.com"] },
+      { name: "YouTube", hosts: ["youtube.com", "youtu.be"] }
+    ];
 
-    if (
-      host === "facebook.com" ||
-      host.endsWith(".facebook.com") ||
-      host === "fb.watch"
-    ) {
-      platform = "Facebook";
-    } else if (
-      host === "tiktok.com" ||
-      host.endsWith(".tiktok.com")
-    ) {
-      platform = "TikTok";
-    } else if (
-      host === "instagram.com" ||
-      host.endsWith(".instagram.com")
-    ) {
-      platform = "Instagram";
-    } else if (
-      host === "youtube.com" ||
-      host.endsWith(".youtube.com") ||
-      host === "youtu.be"
-    ) {
-      platform = "YouTube";
-    }
+    const platform = platforms.find(item =>
+      item.hosts.some(domain =>
+        host === domain || host.endsWith("." + domain)
+      )
+    );
 
     if (!platform) {
-      message.textContent = "Sorry, this platform is not supported.";
+      message.textContent = "This platform is not supported yet.";
       return;
     }
 
-    message.textContent =
-      platform + " link detected! This is the link: " + url.href;
+    downloadOptions.hidden = false;
 
-    // Open the original platform link.
-    // Actual video retrieval requires an authorized backend.
-    const openLink = document.createElement("a");
+    downloadDetails.textContent =
+      platform.name + " video link successfully identified.";
+
+    message.textContent = "Video link recognised!";
+
+    downloadBtn.disabled = true;
+
+    downloadMessage.textContent =
+      "Direct downloading is not connected yet. We need to connect an authorized video retrieval backend. You can still open the original video.";
+
+    downloadBtn.textContent = "Download service coming soon";
+
+    let openLink = $("openOriginalVideo");
+
+    if (!openLink) {
+      openLink = document.createElement("a");
+      openLink.id = "openOriginalVideo";
+      openLink.target = "_blank";
+      openLink.rel = "noopener noreferrer";
+      openLink.style.display = "inline-block";
+      openLink.style.marginTop = "15px";
+      openLink.style.color = "#38bdf8";
+      downloadDetails.after(openLink);
+    }
+
     openLink.href = url.href;
-    openLink.target = "_blank";
-    openLink.rel = "noopener noreferrer";
-    openLink.textContent = " Open video on " + platform;
-    openLink.style.display = "block";
-    openLink.style.marginTop = "12px";
-    openLink.style.color = "#38bdf8";
-
-    const oldLink = document.getElementById("platformLink");
-    if (oldLink) oldLink.remove();
-
-    openLink.id = "platformLink";
-    message.after(openLink);
+    openLink.textContent = "Open original " + platform.name + " video";
   });
 
-  // ===================================
+  // =====================================
   // 2. LOAD LOCAL VIDEO
-  // ===================================
+  // =====================================
 
   videoFile.addEventListener("change", () => {
     const file = videoFile.files[0];
@@ -109,13 +125,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!file) return;
 
     if (!file.type.startsWith("video/")) {
-      editMessage.textContent = "Please select a video file.";
+      editMessage.textContent = "Please select a valid video.";
       return;
     }
 
-    if (videoURL) {
-      URL.revokeObjectURL(videoURL);
-    }
+    if (videoURL) URL.revokeObjectURL(videoURL);
 
     videoURL = URL.createObjectURL(file);
 
@@ -123,158 +137,293 @@ document.addEventListener("DOMContentLoaded", () => {
     preview.hidden = false;
     editTools.hidden = false;
 
-    selection = null;
-    editMessage.textContent =
-      "Video loaded. Play or pause it, then select the watermark area.";
+    blurArea = null;
 
-    createSelectionCanvas();
+    blurMessage.textContent =
+      "Video loaded. Pause it to select a face or object to blur.";
+
+    editMessage.textContent = "Your video is ready for editing.";
+
+    createOverlay();
   });
 
-  // ===================================
-  // 3. WATERMARK SELECTION CANVAS
-  // ===================================
+  // =====================================
+  // 3. BLUR SELECTION CANVAS
+  // =====================================
 
-  function createSelectionCanvas() {
-    const oldCanvas = document.getElementById("selectionCanvas");
-
-    if (oldCanvas) oldCanvas.remove();
+  function createOverlay() {
+    const old = $("videoEditorWrapper");
+    if (old) old.remove();
 
     const wrapper = document.createElement("div");
+    wrapper.id = "videoEditorWrapper";
 
     wrapper.style.position = "relative";
     wrapper.style.width = "100%";
-    wrapper.style.marginTop = "10px";
+    wrapper.style.marginTop = "15px";
 
-    selectionCanvas = document.createElement("canvas");
-    selectionCanvas.id = "selectionCanvas";
+    preview.parentNode.insertBefore(wrapper, preview);
+    wrapper.appendChild(preview);
 
-    selectionCanvas.style.position = "absolute";
-    selectionCanvas.style.inset = "0";
-    selectionCanvas.style.width = "100%";
-    selectionCanvas.style.height = "100%";
-    selectionCanvas.style.cursor = "crosshair";
-    selectionCanvas.style.touchAction = "none";
+    overlay = document.createElement("canvas");
+    overlay.id = "blurSelectionCanvas";
 
-    preview.after(wrapper);
-    wrapper.appendChild(selectionCanvas);
+    overlay.style.position = "absolute";
+    overlay.style.top = "0";
+    overlay.style.left = "0";
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.zIndex = "2";
+    overlay.style.pointerEvents = "none";
+    overlay.style.touchAction = "none";
 
-    selectionContext = selectionCanvas.getContext("2d");
+    wrapper.appendChild(overlay);
 
-    const resizeCanvas = () => {
+    const ctx = overlay.getContext("2d");
+
+    function resize() {
       if (!preview.videoWidth || !preview.videoHeight) return;
 
-      selectionCanvas.width = preview.videoWidth;
-      selectionCanvas.height = preview.videoHeight;
+      overlay.width = preview.videoWidth;
+      overlay.height = preview.videoHeight;
 
       wrapper.style.aspectRatio =
-        preview.videoWidth + " / " + preview.videoHeight;
+        preview.videoWidth + "/" + preview.videoHeight;
 
-      drawSelection();
-    };
+      draw();
+    }
 
-    preview.addEventListener("loadedmetadata", resizeCanvas);
-    preview.addEventListener("resize", resizeCanvas);
+    preview.addEventListener("loadedmetadata", resize);
+    window.addEventListener("resize", resize);
 
-    if (preview.readyState >= 1) resizeCanvas();
+    if (preview.readyState >= 1) resize();
 
-    selectionCanvas.addEventListener("pointerdown", (event) => {
-      const rect = selectionCanvas.getBoundingClientRect();
+    function position(event) {
+      const rect = overlay.getBoundingClientRect();
 
-      startPoint = {
-        x: (event.clientX - rect.left) *
-          selectionCanvas.width / rect.width,
-        y: (event.clientY - rect.top) *
-          selectionCanvas.height / rect.height
+      return {
+        x: Math.max(0, Math.min(
+          overlay.width,
+          (event.clientX - rect.left) * overlay.width / rect.width
+        )),
+        y: Math.max(0, Math.min(
+          overlay.height,
+          (event.clientY - rect.top) * overlay.height / rect.height
+        ))
       };
+    }
 
-      selection = null;
-      selectionCanvas.setPointerCapture(event.pointerId);
-    });
+    overlay.addEventListener("pointerdown", event => {
+      if (!blurMode) return;
 
-    selectionCanvas.addEventListener("pointermove", (event) => {
-      if (!startPoint) return;
-
-      const rect = selectionCanvas.getBoundingClientRect();
-
-      const x = (event.clientX - rect.left) *
-        selectionCanvas.width / rect.width;
-
-      const y = (event.clientY - rect.top) *
-        selectionCanvas.height / rect.height;
-
-      selection = {
-        x: Math.min(startPoint.x, x),
-        y: Math.min(startPoint.y, y),
-        width: Math.abs(x - startPoint.x),
-        height: Math.abs(y - startPoint.y)
-      };
-
-      drawSelection();
-    });
-
-    selectionCanvas.addEventListener("pointerup", () => {
-      startPoint = null;
-
-      if (selection && selection.width > 5 && selection.height > 5) {
-        editMessage.textContent =
-          "Area selected! Export will blur this area.";
-      } else {
-        selection = null;
-        drawSelection();
-        editMessage.textContent = "Select a larger area.";
+      if (!preview.paused) {
+        blurMessage.textContent = "Pause the video before selecting an area.";
+        return;
       }
+
+      selectionStart = position(event);
+      blurArea = null;
+
+      overlay.setPointerCapture(event.pointerId);
     });
+
+    overlay.addEventListener("pointermove", event => {
+      if (!selectionStart) return;
+
+      const current = position(event);
+
+      blurArea = {
+        x: Math.min(selectionStart.x, current.x),
+        y: Math.min(selectionStart.y, current.y),
+        width: Math.abs(current.x - selectionStart.x),
+        height: Math.abs(current.y - selectionStart.y)
+      };
+
+      draw();
+    });
+
+    overlay.addEventListener("pointerup", () => {
+      if (!selectionStart) return;
+
+      selectionStart = null;
+
+      if (!blurArea || blurArea.width < 8 || blurArea.height < 8) {
+        blurArea = null;
+        draw();
+        blurMessage.textContent = "Please select a larger area.";
+        return;
+      }
+
+      blurMode = false;
+      overlay.style.pointerEvents = "none";
+      blurBtn.textContent = "Select Blur Area";
+
+      draw();
+
+      blurMessage.textContent =
+        "Blur area selected! It will remain blurred throughout export.";
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, overlay.width, overlay.height);
+
+      if (!blurArea) return;
+
+      ctx.fillStyle = "rgba(0,150,255,0.3)";
+      ctx.fillRect(
+        blurArea.x,
+        blurArea.y,
+        blurArea.width,
+        blurArea.height
+      );
+
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 4;
+
+      ctx.strokeRect(
+        blurArea.x,
+        blurArea.y,
+        blurArea.width,
+        blurArea.height
+      );
+    }
+
+    overlay.drawSelection = draw;
   }
 
-  function drawSelection() {
-    if (!selectionCanvas || !selectionContext) return;
+  blurBtn.addEventListener("click", () => {
+    if (!preview.src) {
+      blurMessage.textContent = "Upload a video first.";
+      return;
+    }
 
-    selectionContext.clearRect(
-      0, 0, selectionCanvas.width, selectionCanvas.height
-    );
+    if (!preview.paused) {
+      blurMessage.textContent = "Pause the video first.";
+      return;
+    }
 
-    if (!selection) return;
+    blurMode = !blurMode;
 
-    selectionContext.fillStyle = "rgba(0, 150, 255, 0.25)";
-    selectionContext.fillRect(
-      selection.x,
-      selection.y,
-      selection.width,
-      selection.height
-    );
+    overlay.style.pointerEvents = blurMode ? "auto" : "none";
 
-    selectionContext.strokeStyle = "#38bdf8";
-    selectionContext.lineWidth = 4;
+    blurBtn.textContent = blurMode
+      ? "Cancel Selection"
+      : "Select Blur Area";
 
-    selectionContext.strokeRect(
-      selection.x,
-      selection.y,
-      selection.width,
-      selection.height
-    );
-  }
+    blurMessage.textContent = blurMode
+      ? "Drag your mouse or finger over the face or object."
+      : "Selection mode closed.";
+  });
 
-  // ===================================
-  // 4. EXPORT EDITED VIDEO
-  // ===================================
+  clearBlurBtn.addEventListener("click", () => {
+    blurArea = null;
+    blurMode = false;
+
+    if (overlay) {
+      overlay.style.pointerEvents = "none";
+      overlay.drawSelection();
+    }
+
+    blurBtn.textContent = "Select Blur Area";
+    blurMessage.textContent = "Blur selection cleared.";
+  });
+
+  // =====================================
+  // 4. RECORD VOICE
+  // =====================================
+
+  recordBtn.addEventListener("click", async () => {
+    if (!navigator.mediaDevices?.getUserMedia ||
+        !window.MediaRecorder) {
+      voiceMessage.textContent =
+        "Microphone recording is not supported by this browser.";
+      return;
+    }
+
+    try {
+      microphoneStream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+
+      audioChunks = [];
+
+      const types = [
+        "audio/webm;codecs=opus",
+        "audio/webm"
+      ];
+
+      const mimeType = types.find(type =>
+        MediaRecorder.isTypeSupported(type)
+      );
+
+      mediaRecorder = new MediaRecorder(
+        microphoneStream,
+        mimeType ? { mimeType } : {}
+      );
+
+      mediaRecorder.ondataavailable = event => {
+        if (event.data.size > 0) audioChunks.push(event.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        voiceBlob = new Blob(audioChunks, {
+          type: mediaRecorder.mimeType || "audio/webm"
+        });
+
+        if (voiceURL) URL.revokeObjectURL(voiceURL);
+
+        voiceURL = URL.createObjectURL(voiceBlob);
+
+        voicePreview.src = voiceURL;
+        voicePreview.hidden = false;
+
+        voiceMessage.textContent =
+          "Voice recording ready! Listen before exporting.";
+
+        microphoneStream.getTracks().forEach(track => track.stop());
+        microphoneStream = null;
+      };
+
+      mediaRecorder.start();
+
+      recordBtn.disabled = true;
+      stopBtn.disabled = false;
+
+      voiceMessage.textContent = "Recording your voice...";
+
+    } catch (error) {
+      voiceMessage.textContent =
+        "Microphone permission denied or unavailable.";
+
+      console.error(error);
+    }
+  });
+
+  stopBtn.addEventListener("click", () => {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+
+      recordBtn.disabled = false;
+      stopBtn.disabled = true;
+    }
+  });
+
+  // =====================================
+  // 5. EXPORT VIDEO WITH BLUR AND VOICE
+  // =====================================
 
   exportBtn.addEventListener("click", async () => {
     if (exporting) return;
 
     if (!preview.src || !preview.videoWidth) {
-      editMessage.textContent = "Load a video first.";
+      editMessage.textContent = "Upload a video first.";
       return;
     }
 
-    if (!selection) {
+    if (!window.MediaRecorder ||
+        !HTMLCanvasElement.prototype.captureStream) {
       editMessage.textContent =
-        "Select the watermark area before exporting.";
-      return;
-    }
-
-    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
-      editMessage.textContent =
-        "Your browser does not support video export.";
+        "Your browser does not support video exporting.";
       return;
     }
 
@@ -287,146 +436,197 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const ctx = canvas.getContext("2d");
 
-    const stream = canvas.captureStream(30);
+    const canvasStream = canvas.captureStream(30);
 
-    // Preserve audio when the browser permits video capture.
-    let sourceStream = null;
-
-    try {
-      if (preview.captureStream) {
-        sourceStream = preview.captureStream();
-
-        sourceStream.getAudioTracks().forEach(track => {
-          stream.addTrack(track);
-        });
-      }
-    } catch (error) {
-      console.warn("Audio capture unavailable:", error);
-    }
-
-    const mimeTypes = [
-      "video/webm;codecs=vp9,opus",
-      "video/webm;codecs=vp8,opus",
-      "video/webm"
-    ];
-
-    const mimeType = mimeTypes.find(type =>
-      MediaRecorder.isTypeSupported(type)
-    );
-
-    if (!mimeType) {
-      editMessage.textContent = "Video export format unavailable.";
-      exporting = false;
-      exportBtn.disabled = false;
-      return;
-    }
-
-    const recorder = new MediaRecorder(stream, { mimeType });
-    const chunks = [];
-
-    recorder.ondataavailable = event => {
-      if (event.data.size > 0) chunks.push(event.data);
-    };
-
-    recorder.onstop = () => {
-      const blob = new Blob(chunks, { type: mimeType });
-      const downloadURL = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = downloadURL;
-      link.download = "olunga-edited-video.webm";
-      link.click();
-
-      setTimeout(() => URL.revokeObjectURL(downloadURL), 60000);
-
-      stream.getTracks().forEach(track => track.stop());
-
-      if (sourceStream) {
-        sourceStream.getTracks().forEach(track => track.stop());
-      }
-
-      exporting = false;
-      exportBtn.disabled = false;
-
-      editMessage.textContent =
-        "Your edited video has been exported!";
-    };
-
-    recorder.onerror = () => {
-      exporting = false;
-      exportBtn.disabled = false;
-      editMessage.textContent = "Export failed. Please try again.";
-    };
-
-    const wasPaused = preview.paused;
-    const originalTime = preview.currentTime;
+    let audioContext;
+    let audioDestination;
+    let videoCapture;
+    let voiceElementSource;
 
     try {
+      audioContext = new AudioContext();
+      audioDestination = audioContext.createMediaStreamDestination();
+
+      videoCapture = preview.captureStream
+        ? preview.captureStream()
+        : null;
+
+      if (videoCapture) {
+        const audioTracks = videoCapture.getAudioTracks();
+
+        if (audioTracks.length) {
+          const videoAudio = audioContext.createMediaStreamSource(
+            new MediaStream(audioTracks)
+          );
+
+          videoAudio.connect(audioDestination);
+        }
+      }
+
+      if (voiceBlob) {
+        voiceElementSource = audioContext.createMediaElementSource(
+          voicePreview
+        );
+
+        voiceElementSource.connect(audioDestination);
+        voiceElementSource.connect(audioContext.destination);
+      }
+
+      const finalStream = new MediaStream([
+        ...canvasStream.getVideoTracks(),
+        ...audioDestination.stream.getAudioTracks()
+      ]);
+
+      const mimeTypes = [
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm"
+      ];
+
+      const mimeType = mimeTypes.find(type =>
+        MediaRecorder.isTypeSupported(type)
+      );
+
+      if (!mimeType) throw new Error("No supported export format.");
+
+      const recorder = new MediaRecorder(finalStream, {
+        mimeType
+      });
+
+      const chunks = [];
+
+      recorder.ondataavailable = event => {
+        if (event.data.size) chunks.push(event.data);
+      };
+
+      recorder.onstop = async () => {
+        const blob = new Blob(chunks, { type: mimeType });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "olunga-edited-video.webm";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+        finalStream.getTracks().forEach(track => track.stop());
+        canvasStream.getTracks().forEach(track => track.stop());
+
+        if (videoCapture) {
+          videoCapture.getTracks().forEach(track => track.stop());
+        }
+
+        if (audioContext && audioContext.state !== "closed") {
+          await audioContext.close();
+        }
+
+        exporting = false;
+        exportBtn.disabled = false;
+
+        editMessage.textContent =
+          "Your edited video has been exported successfully!";
+      };
+
+      recorder.onerror = () => {
+        exporting = false;
+        exportBtn.disabled = false;
+        editMessage.textContent = "Video export failed.";
+      };
+
+      preview.pause();
+      voicePreview.pause();
+
       preview.currentTime = 0;
+
       await new Promise(resolve => {
         preview.addEventListener("seeked", resolve, { once: true });
       });
+
+      await audioContext.resume();
 
       recorder.start();
 
       let animationFrame;
 
-      function renderFrame() {
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
         ctx.filter = "none";
         ctx.drawImage(preview, 0, 0, canvas.width, canvas.height);
 
-        // Blur only the selected area.
-        ctx.save();
-        ctx.filter = "blur(18px)";
+        if (blurArea) {
+          const { x, y, width, height } = blurArea;
 
-        ctx.drawImage(
-          canvas,
-          selection.x,
-          selection.y,
-          selection.width,
-          selection.height,
-          selection.x - 20,
-          selection.y - 20,
-          selection.width + 40,
-          selection.height + 40
-        );
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x, y, width, height);
+          ctx.clip();
 
-        ctx.restore();
+          ctx.filter = "blur(18px)";
+
+          ctx.drawImage(
+            preview,
+            0, 0, canvas.width, canvas.height
+          );
+
+          ctx.restore();
+          ctx.filter = "none";
+        }
 
         if (!preview.ended && !preview.paused) {
-          animationFrame = requestAnimationFrame(renderFrame);
+          animationFrame = requestAnimationFrame(render);
         } else if (recorder.state === "recording") {
           recorder.stop();
         }
       }
 
-      preview.play();
-      renderFrame();
-
       preview.addEventListener("ended", () => {
         cancelAnimationFrame(animationFrame);
 
-        if (recorder.state === "recording") recorder.stop();
-
-        if (wasPaused) {
-          preview.pause();
+        if (recorder.state === "recording") {
+          recorder.stop();
         }
-
-        preview.currentTime = originalTime;
       }, { once: true });
 
-      editMessage.textContent = "Exporting your edited video...";
+      preview.play();
+
+      if (voiceBlob) {
+        voicePreview.currentTime = 0;
+        voicePreview.play();
+      }
+
+      render();
+
+      editMessage.textContent =
+        "Exporting video. Please wait until it finishes.";
 
     } catch (error) {
       console.error(error);
 
-      if (recorder.state === "recording") recorder.stop();
-
       exporting = false;
       exportBtn.disabled = false;
-      editMessage.textContent = "Could not export this video.";
+
+      if (audioContext && audioContext.state !== "closed") {
+        await audioContext.close();
+      }
+
+      editMessage.textContent =
+        "Export could not start. Please try again.";
+    }
+  });
+
+  // =====================================
+  // 6. CLEAN UP
+  // =====================================
+
+  window.addEventListener("beforeunload", () => {
+    if (videoURL) URL.revokeObjectURL(videoURL);
+    if (voiceURL) URL.revokeObjectURL(voiceURL);
+
+    if (microphoneStream) {
+      microphoneStream.getTracks().forEach(track => track.stop());
     }
   });
 
 });
-
