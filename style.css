@@ -1,394 +1,91 @@
 
-/* =========================================
-   OLUNGA VIDEO STUDIO — PROFESSIONAL THEME
-========================================= */
+/* OLUNGA THE EDITOR - NAVY BLUE DESIGN */
 
 :root {
-  --background: #060b16;
-  --surface: #0d1729;
-  --surface-light: #14233b;
-  --border: rgba(148, 163, 184, 0.16);
-  --blue: #2589ff;
+  --background: #020817;
+  --surface: #0b1730;
+  --surface-light: #122442;
+  --text: #ffffff;
+  --muted: #b8c7dc;
+  --blue: #168bff;
   --cyan: #38d9ff;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --green: #10b981;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  background: #020817 !important;
+  color: #ffffff !important;
 }
 
 body {
-  font-family: Inter, Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at top, #12294b 0%, transparent 42%),
-    var(--background);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.6;
+  background: linear-gradient(135deg, #020817, #071b38, #020817) !important;
 }
 
-/* HEADER */
+header,
+section,
+main,
+footer,
+.panel,
+.card,
+.my-videos,
+.editor,
+.downloader {
+  background-color: #0b1730 !important;
+  color: #ffffff !important;
+}
 
+input,
+textarea,
+select {
+  background: #061126 !important;
+  color: #ffffff !important;
+  border: 1px solid #168bff !important;
+}
+
+h1, h2, h3, p, label, span {
+  color: #ffffff;
+}
+
+/* MOVING OLUNGA THE EDITOR TITLE */
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(6, 11, 22, 0.94);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: #061329 !important;
+  border-bottom: 2px solid #168bff;
 }
 
 .header h2 {
-  color: var(--cyan);
-  font-size: 27px;
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  animation: olungaMove 9s linear infinite alternate;
+  color: #38d9ff !important;
+  text-shadow: 0 0 12px #168bff;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
 
-.header span {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 700;
+@keyframes olungaMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
 }
-
-/* MAIN LAYOUT */
-
-.container {
-  width: 90%;
-  max-width: 1120px;
-  margin: 35px auto 65px;
-}
-
-/* HERO */
-
-.hero {
-  text-align: center;
-  padding: 65px 15px 55px;
-}
-
-.icon {
-  width: 78px;
-  height: 78px;
-  border-radius: 22px;
-  margin: 0 auto 25px;
-  display: grid;
-  place-items: center;
-  font-size: 35px;
-  color: white;
-  background: linear-gradient(135deg, #087bff, #16c7ef);
-  box-shadow: 0 12px 45px rgba(37, 137, 255, 0.3);
-}
-
-.hero h1 {
-  font-size: clamp(34px, 5vw, 56px);
-  line-height: 1.15;
-  font-weight: 900;
-  letter-spacing: -1.5px;
-  margin-bottom: 18px;
-}
-
-.hero p {
-  color: var(--muted);
-  margin: 9px;
-  font-size: 16px;
-}
-
-.hero .sub {
-  color: var(--cyan);
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-/* MAIN PANELS */
-
-.download-box,
-.platforms,
-.editor {
-  background: linear-gradient(145deg, #101d32, #0b1425);
-  padding: 32px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  margin: 25px 0;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
-}
-
-.download-box h2,
-.platforms h2,
-.editor h2 {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.3px;
-  margin-bottom: 12px;
-}
-
-.download-box > p,
-.editor > p {
-  color: var(--muted);
-  margin-bottom: 15px;
-}
-
-.my-videos {
-  border-color: rgba(56, 217, 255, 0.35);
-  background:
-    radial-gradient(ellipse at top right, rgba(37, 137, 255, 0.13), transparent 55%),
-    #0d192c;
-}
-
-/* INPUTS */
-
-input[type="url"] {
-  display: block;
-  width: 100%;
-  padding: 17px;
-  margin: 20px 0;
-  background: #070f1e;
-  border: 1px solid #293b56;
-  color: white;
-  border-radius: 11px;
-  font-size: 15px;
-  outline: none;
-  transition: border 0.2s, box-shadow 0.2s;
-}
-
-input[type="url"]:focus,
-input[type="file"]:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(37, 137, 255, 0.12);
-}
-
-input[type="file"] {
-  display: block;
-  width: 100%;
-  margin: 18px 0;
-  padding: 16px;
-  color: var(--muted);
-  background: #070f1e;
-  border: 1px dashed #39516f;
-  border-radius: 12px;
-}
-
-.my-videos label {
-  display: block;
-  color: #dbeafe;
-  font-weight: 700;
-  margin-top: 20px;
-}
-
-/* BUTTONS */
 
 button {
-  background: linear-gradient(135deg, #087bff, #2563eb);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 14px 22px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  margin: 6px 5px 6px 0;
-  box-shadow: 0 5px 18px rgba(37, 99, 235, 0.15);
-  transition: transform 0.2s, filter 0.2s;
+  background: linear-gradient(135deg, #087bff, #0754c7);
+  color: #ffffff !important;
+  border: none;
 }
 
 button:hover {
-  filter: brightness(1.15);
-  transform: translateY(-2px);
+  background: #38d9ff;
+  color: #020817 !important;
 }
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-#downloadOriginalBtn {
-  background: linear-gradient(135deg, #059669, #10b981);
-}
-
-#editMyVideoBtn {
-  background: linear-gradient(135deg, #6d28d9, #9333ea);
-}
-
-/* STATUS MESSAGES */
-
-#message,
-#downloadMessage,
-#editMessage,
-#blurMessage,
-#voiceMessage,
-#myVideoMessage {
-  color: var(--cyan);
-  margin-top: 15px;
-  font-size: 14px;
-}
-
-#myVideoDetails,
-#downloadDetails {
-  color: #cbd5e1;
-  margin: 16px 0;
-  overflow-wrap: anywhere;
-}
-
-/* DOWNLOAD INFORMATION */
-
-#downloadOptions {
-  background: #070f1e;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  margin-top: 22px;
-}
-
-/* EDITING STUDIO */
-
-.editor {
-  border-color: rgba(37, 137, 255, 0.45);
-  background:
-    radial-gradient(ellipse at top left, rgba(37, 137, 255, 0.10), transparent 50%),
-    #0d1729;
-}
-
-.tool-panel {
-  background: #080f1d;
-  padding: 25px;
-  margin-top: 20px;
-  border-radius: 15px;
-  border: 1px solid var(--border);
-}
-
-.tool-panel h3 {
-  color: var(--cyan);
-  font-size: 17px;
-  margin-bottom: 12px;
-}
-
-.tool-panel p {
-  color: var(--muted);
-  margin: 12px 0;
-}
-
-/* VIDEO AND AUDIO */
 
 video {
-  display: block;
-  width: 100%;
-  max-height: 480px;
-  background: #000;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  margin: 22px 0;
-}
-
-audio {
-  display: block;
-  width: 100%;
-  margin: 18px 0;
-}
-
-/* SUPPORTED PLATFORMS */
-
-.platform-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  text-align: center;
-  margin-top: 22px;
-}
-
-.platform-grid div {
-  background: #080f1d;
-  padding: 25px 10px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  font-size: 29px;
-  transition: border 0.2s, transform 0.2s;
-}
-
-.platform-grid div:hover {
-  border-color: var(--blue);
-  transform: translateY(-3px);
-}
-
-.platform-grid p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 10px;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 35px 15px;
-  background: #070d19;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-footer p {
-  margin: 5px;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 700px) {
-  .header {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-    padding: 17px;
-  }
-
-  .header span {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .container {
-    width: 93%;
-    margin-top: 15px;
-  }
-
-  .hero {
-    padding: 45px 10px;
-  }
-
-  .hero h1 {
-    font-size: 35px;
-  }
-
-  .download-box,
-  .platforms,
-  .editor {
-    padding: 21px;
-    border-radius: 15px;
-  }
-
-  .platform-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  button {
-    max-width: 100%;
-  }
-
-  .my-videos button {
-    width: 100%;
-    margin: 7px 0;
-  }
+  background: #000000;
+  border: 2px solid #168bff;
 }
