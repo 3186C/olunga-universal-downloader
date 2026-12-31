@@ -652,3 +652,90 @@ try {
   });
 
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const myVideoFile = document.getElementById("myVideoFile");
+  const myVideoPreview = document.getElementById("myVideoPreview");
+  const myVideoDetails = document.getElementById("myVideoDetails");
+  const myVideoMessage = document.getElementById("myVideoMessage");
+  const downloadOriginalBtn = document.getElementById("downloadOriginalBtn");
+  const editMyVideoBtn = document.getElementById("editMyVideoBtn");
+  const editorInput = document.getElementById("videoFile");
+
+  let selectedMyVideo = null;
+  let myVideoURL = null;
+
+  myVideoFile.addEventListener("change", () => {
+    const file = myVideoFile.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("video/")) {
+      myVideoMessage.textContent = "Please select a valid video file.";
+      return;
+    }
+
+    selectedMyVideo = file;
+
+    if (myVideoURL) {
+      URL.revokeObjectURL(myVideoURL);
+    }
+
+    myVideoURL = URL.createObjectURL(file);
+
+    myVideoPreview.src = myVideoURL;
+    myVideoPreview.hidden = false;
+
+    myVideoDetails.textContent =
+      "Selected: " + file.name +
+      " | Size: " + (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+    downloadOriginalBtn.disabled = false;
+    editMyVideoBtn.disabled = false;
+
+    myVideoMessage.textContent =
+      "Your video is ready. You can preview, download or edit it.";
+  });
+
+  downloadOriginalBtn.addEventListener("click", () => {
+    if (!selectedMyVideo) return;
+
+    const downloadURL = URL.createObjectURL(selectedMyVideo);
+    const link = document.createElement("a");
+
+    link.href = downloadURL;
+    link.download = selectedMyVideo.name;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(downloadURL), 1000);
+
+    myVideoMessage.textContent = "Your original video download has started.";
+  });
+
+  editMyVideoBtn.addEventListener("click", () => {
+    if (!selectedMyVideo) return;
+
+    try {
+      const transfer = new DataTransfer();
+      transfer.items.add(selectedMyVideo);
+
+      editorInput.files = transfer.files;
+      editorInput.dispatchEvent(
+        new Event("change", { bubbles: true })
+      );
+
+      document.getElementById("editingStudio").scrollIntoView({
+        behavior: "smooth"
+      });
+
+      myVideoMessage.textContent =
+        "Your video has been sent to the editing studio.";
+    } catch (error) {
+      myVideoMessage.textContent =
+        "Please select the same video directly in the editing studio.";
+    }
+  });
+});
+
