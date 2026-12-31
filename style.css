@@ -72,3 +72,89 @@ h1, h2, h3, p, label, span {
 video {
   background: #000000 !important;
 }
+/* ===== PROFESSIONAL NAVY BLUE THEME ===== */
+
+html, body {
+  background: #061329 !important;
+  color: #f1f5f9 !important;
+}
+
+body {
+  background: linear-gradient(140deg, #020817, #0b1e3b, #061329) !important;
+}
+
+/* Dark professional panels */
+header, section, main, footer,
+.card, .panel, .editor, .downloader, .my-videos {
+  background-color: #0c1c35 !important;
+  color: #f1f5f9 !important;
+  border-color: #203b60 !important;
+}
+
+/* Professional input fields */
+input, textarea, select {
+  background: #07152b !important;
+  color: #ffffff !important;
+  border: 1px solid #29496f !important;
+  border-radius: 9px !important;
+  padding: 12px !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px #168bff30 !important;
+}
+
+/* PROFESSIONAL BUTTONS */
+button {
+  background: linear-gradient(135deg, #1677e8, #0750ad) !important;
+  color: #ffffff !important;
+  border: 1px solid #3995ff !important;
+  border-radius: 9px !important;
+  padding: 12px 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px #00000045 !important;
+  transition: all 0.25s ease !important;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #38bdf8, #1677e8) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 7px 20px #168bff55 !important;
+}
+
+button:active {
+  transform: scale(0.97) !important;
+}
+
+button:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* Headings and branding */
+h1, h2, h3 {
+  color: #38bdf8;
+}
+
+p, label, span {
+  color: #d6e3f5;
+}
+
+/* Video display */
+video {
+  background: #000 !important;
+  border: 1px solid #29496f !important;
+  border-radius: 12px !important;
+}
+
+/* File upload */
+input[type="file"] {
+  background: #0b1c35 !important;
+  border: 1px dashed #38bdf8 !important;
+}
+
