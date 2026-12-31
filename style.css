@@ -1,91 +1,29 @@
 
-/* OLUNGA THE EDITOR - NAVY BLUE DESIGN */
-
-:root {
-  --background: #020817;
-  --surface: #0b1730;
-  --surface-light: #122442;
-  --text: #ffffff;
-  --muted: #b8c7dc;
-  --blue: #168bff;
-  --cyan: #38d9ff;
-}
-
-html,
-body {
-  background: #020817 !important;
-  color: #ffffff !important;
-}
-
-body {
-  background: linear-gradient(135deg, #020817, #071b38, #020817) !important;
-}
-
-header,
-section,
-main,
-footer,
-.panel,
-.card,
-.my-videos,
-.editor,
-.downloader {
-  background-color: #0b1730 !important;
-  color: #ffffff !important;
-}
-
-input,
-textarea,
-select {
-  background: #061126 !important;
-  color: #ffffff !important;
-  border: 1px solid #168bff !important;
-}
-
-h1, h2, h3, p, label, span {
-  color: #ffffff;
-}
-
-/* MOVING OLUNGA THE EDITOR TITLE */
+/* SCORPION-STYLE MOVING BRAND */
 .header {
-  position: relative;
   overflow: hidden;
+  position: relative;
   background: #061329 !important;
-  border-bottom: 2px solid #168bff;
 }
 
 .header h2 {
-  display: inline-block;
-  position: relative;
+  display: block;
+  width: max-content;
   white-space: nowrap;
-  animation: olungaMove 9s linear infinite alternate;
+  position: relative;
+  animation: scorpionMove 7s ease-in-out infinite alternate;
   color: #38d9ff !important;
-  text-shadow: 0 0 12px #168bff;
+  font-size: 25px;
   font-weight: 900;
   letter-spacing: 3px;
+  text-shadow: 0 0 12px #168bff, 0 0 25px #168bff;
 }
 
-@keyframes olungaMove {
+@keyframes scorpionMove {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(calc(100vw - 100%));
   }
-}
-
-button {
-  background: linear-gradient(135deg, #087bff, #0754c7);
-  color: #ffffff !important;
-  border: none;
-}
-
-button:hover {
-  background: #38d9ff;
-  color: #020817 !important;
-}
-
-video {
-  background: #000000;
-  border: 2px solid #168bff;
 }
