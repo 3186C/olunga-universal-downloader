@@ -738,4 +738,49 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const movingName = document.getElementById("movingName");
+
+  if (!movingName) return;
+
+  const names = [
+    "SHANEL",
+    "NAOMI",
+    "CARSTINE",
+    "OLUNGA THE EDITOR"
+  ];
+
+  let currentName = 0;
+  let direction = 1;
+  let position = 0;
+  let animationFrame;
+
+  function moveName() {
+    const header = movingName.parentElement;
+    const maxDistance = Math.max(
+      0,
+      header.clientWidth - movingName.offsetWidth
+    );
+
+    position += direction * 2;
+
+    if (position >= maxDistance) {
+      position = maxDistance;
+      direction = -1;
+      currentName = (currentName + 1) % names.length;
+      movingName.textContent = names[currentName];
+    } else if (position <= 0) {
+      position = 0;
+      direction = 1;
+      currentName = (currentName + 1) % names.length;
+      movingName.textContent = names[currentName];
+    }
+
+    movingName.style.transform = `translateX(${position}px)`;
+    animationFrame = requestAnimationFrame(moveName);
+  }
+
+  moveName();
+});
+
 
