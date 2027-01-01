@@ -782,5 +782,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   moveName();
 });
+// OLUNGA THE EDITOR APP INSTALLATION SUPPORT
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => {
+        console.log("OLUNGA app is ready.");
+      })
+      .catch(error => {
+        console.error("App setup error:", error);
+      });
+  });
+}
+
 
 
